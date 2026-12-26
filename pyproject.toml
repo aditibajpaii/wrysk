@@ -1,0 +1,89 @@
+[project]
+name = "wrysk"
+version = "2.0.0"
+description = "Chooses the most profitable way to handle a risky cash-on-delivery order"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Aditi Bajpai" }]
+requires-python = ">=3.14"
+dependencies = [
+  "anthropic>=2.25",
+  "fastapi>=0.168",
+  "httpx2>=2.18",
+  "joblib>=1.6",
+  "numpy>=2.5",
+  "pandas>=3.1",
+  "pydantic>=2.14",
+  "pydantic-settings>=2.16",
+  "scikit-learn>=1.10",
+  "skops>=0.16",
+  "typer>=0.29",
+  "uvicorn>=0.58",
+]
+
+[project.scripts]
+wrysk = "wrysk.cli:app"
+
+[dependency-groups]
+dev = [
+  "hypothesis>=6.179",
+  "import-linter>=2.18",
+  "pytest>=9.2",
+  "ruff>=0.17",
+  "ty>=1.5",
+]
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15"]
+build-backend = "uv_build"
+
+[tool.pytest]
+testpaths = ["tests"]
+strict = true
+filterwarnings = ["error"]
+
+[tool.ty.src]
+include = ["src", "tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+select = [
+  "A", "ANN", "ARG", "B", "BLE", "C4", "C90", "DTZ", "E", "ERA", "F", "FA", "FAST", "FURB", "G",
+  "I", "ICN", "INP", "N", "NPY", "PD", "PERF", "PGH", "PIE", "PL", "PT", "PTH", "RET", "RSE",
+  "RUF", "S", "SIM", "SLF", "T20", "TID", "TRY", "UP", "W",
+]
+ignore = ["TRY003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["INP001", "PLR0913", "PLR0917", "PLR2004", "S101"]
+
+[tool.importlinter]
+root_package = "wrysk"
+
+[[tool.importlinter.contracts]]
+name = "Imports go one way, from the outside in"
+type = "layers"
+containers = ["wrysk"]
+layers = [
+  "cli",
+  "api",
+  "integrations | pipeline",
+  "agent | workspace",
+  "engine | evaluation",
+  "learning",
+  "data",
+  "domain",
+  "canonical | settings | versions",
+  "schema",
+]
+exhaustive = true
+
+[[tool.importlinter.contracts]]
+name = "Decisions never see the simulator or its answers"
+type = "forbidden"
+source_modules = ["wrysk.agent", "wrysk.domain", "wrysk.engine", "wrysk.integrations"]
+forbidden_modules = ["wrysk.data"]
