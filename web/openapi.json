@@ -1,0 +1,2147 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "WRYSK",
+    "version": "2.0.0"
+  },
+  "paths": {
+    "/api/orders": {
+      "get": {
+        "tags": [
+          "orders"
+        ],
+        "summary": "List Orders",
+        "operationId": "list_orders",
+        "parameters": [
+          {
+            "name": "action",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/Action"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Action"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 10,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderPage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/orders/{order_id}": {
+      "get": {
+        "tags": [
+          "orders"
+        ],
+        "summary": "Get Order",
+        "operationId": "get_order",
+        "parameters": [
+          {
+            "name": "order_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Order Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorMessage"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/decisions": {
+      "post": {
+        "tags": [
+          "orders"
+        ],
+        "summary": "Decide",
+        "operationId": "decide",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/JsonValue"
+                },
+                "type": "object",
+                "title": "Record"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Decision"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/economics": {
+      "get": {
+        "tags": [
+          "economics"
+        ],
+        "summary": "Get Economics",
+        "operationId": "get_economics",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MerchantEconomics"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/economics/break-even": {
+      "post": {
+        "tags": [
+          "economics"
+        ],
+        "summary": "Get Break Even Curve",
+        "operationId": "get_break_even_curve",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MerchantEconomics"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BreakEvenCurve"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/evidence": {
+      "get": {
+        "tags": [
+          "evidence"
+        ],
+        "summary": "Get Evidence",
+        "operationId": "get_evidence",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Evidence"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/agent": {
+      "get": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Get Agent Status",
+        "operationId": "get_agent_status",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/orders/{order_id}/agent-runs": {
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "summary": "Run Agent",
+        "operationId": "run_agent",
+        "parameters": [
+          {
+            "name": "order_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Order Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgentRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentRun"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorMessage"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorMessage"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Action": {
+        "type": "string",
+        "enum": [
+          "COD",
+          "OTP",
+          "PREPAID"
+        ],
+        "title": "Action"
+      },
+      "AddressChecked": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "address_checked",
+            "title": "Kind",
+            "default": "address_checked"
+          },
+          "verified": {
+            "type": "boolean",
+            "title": "Verified"
+          },
+          "problems": {
+            "items": {
+              "$ref": "#/components/schemas/AddressProblem"
+            },
+            "type": "array",
+            "title": "Problems"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "verified",
+          "problems"
+        ],
+        "title": "AddressChecked"
+      },
+      "AddressProblem": {
+        "type": "string",
+        "enum": [
+          "NO_HOUSE_NUMBER",
+          "NO_AREA",
+          "NO_CITY",
+          "NO_PINCODE",
+          "NOT_ON_MAP"
+        ],
+        "title": "AddressProblem"
+      },
+      "AgentRequest": {
+        "properties": {
+          "payment_method": {
+            "$ref": "#/components/schemas/PaymentMethod"
+          },
+          "address": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
+            "title": "Address"
+          },
+          "phone": {
+            "type": "string",
+            "pattern": "^\\+[1-9]\\d{7,14}$",
+            "title": "Phone"
+          },
+          "buyer_reply": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Buyer Reply"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "payment_method",
+          "address",
+          "phone"
+        ],
+        "title": "AgentRequest"
+      },
+      "AgentRun": {
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "title": "Run Id"
+          },
+          "decision": {
+            "$ref": "#/components/schemas/PricedDecision"
+          },
+          "offer": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Offer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "steps": {
+            "items": {
+              "$ref": "#/components/schemas/Step"
+            },
+            "type": "array",
+            "title": "Steps"
+          },
+          "ending": {
+            "$ref": "#/components/schemas/Ending"
+          },
+          "next_step": {
+            "$ref": "#/components/schemas/NextStep"
+          },
+          "recovery": {
+            "$ref": "#/components/schemas/Recovery"
+          }
+        },
+        "type": "object",
+        "required": [
+          "run_id",
+          "decision",
+          "offer",
+          "steps",
+          "ending",
+          "next_step",
+          "recovery"
+        ],
+        "title": "AgentRun"
+      },
+      "AgentStatus": {
+        "properties": {
+          "connected": {
+            "type": "boolean",
+            "title": "Connected"
+          },
+          "live": {
+            "$ref": "#/components/schemas/LiveServices"
+          },
+          "candidates": {
+            "items": {
+              "$ref": "#/components/schemas/OrderSummary"
+            },
+            "type": "array",
+            "title": "Candidates"
+          }
+        },
+        "type": "object",
+        "required": [
+          "connected",
+          "live",
+          "candidates"
+        ],
+        "title": "AgentStatus"
+      },
+      "Assumption": {
+        "type": "string",
+        "enum": [
+          "prepaid_discount_rate",
+          "reverse_shipping_cost",
+          "inventory_damage_rate",
+          "damaged_inventory_recovery_rate",
+          "prepaid_conversion_multiplier",
+          "otp_completion_multiplier"
+        ],
+        "title": "Assumption"
+      },
+      "BreakEvenCurve": {
+        "properties": {
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/BreakEvenPoint"
+            },
+            "type": "array",
+            "title": "Points"
+          },
+          "smallest_profitable_order": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Smallest Profitable Order"
+          }
+        },
+        "type": "object",
+        "required": [
+          "points",
+          "smallest_profitable_order"
+        ],
+        "title": "BreakEvenCurve"
+      },
+      "BreakEvenPoint": {
+        "properties": {
+          "order_value": {
+            "type": "number",
+            "title": "Order Value"
+          },
+          "cod_rto": {
+            "type": "number",
+            "title": "Cod Rto"
+          }
+        },
+        "type": "object",
+        "required": [
+          "order_value",
+          "cod_rto"
+        ],
+        "title": "BreakEvenPoint"
+      },
+      "BuyerAnswer": {
+        "type": "string",
+        "enum": [
+          "AGREED",
+          "DECLINED",
+          "UNCLEAR"
+        ],
+        "title": "BuyerAnswer"
+      },
+      "ByAction_float_": {
+        "properties": {
+          "COD": {
+            "type": "number"
+          },
+          "OTP": {
+            "type": "number"
+          },
+          "PREPAID": {
+            "type": "number"
+          }
+        },
+        "type": "object",
+        "required": [
+          "COD",
+          "OTP",
+          "PREPAID"
+        ]
+      },
+      "ByAction_int_": {
+        "properties": {
+          "COD": {
+            "type": "integer"
+          },
+          "OTP": {
+            "type": "integer"
+          },
+          "PREPAID": {
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "COD",
+          "OTP",
+          "PREPAID"
+        ]
+      },
+      "ByPolicy_PolicyResult_": {
+        "properties": {
+          "always_cod": {
+            "$ref": "#/components/schemas/PolicyResult"
+          },
+          "always_otp": {
+            "$ref": "#/components/schemas/PolicyResult"
+          },
+          "always_prepaid": {
+            "$ref": "#/components/schemas/PolicyResult"
+          },
+          "risk_threshold": {
+            "$ref": "#/components/schemas/PolicyResult"
+          },
+          "price_rule": {
+            "$ref": "#/components/schemas/PolicyResult"
+          },
+          "wrysk": {
+            "$ref": "#/components/schemas/PolicyResult"
+          }
+        },
+        "type": "object",
+        "required": [
+          "always_cod",
+          "always_otp",
+          "always_prepaid",
+          "risk_threshold",
+          "price_rule",
+          "wrysk"
+        ]
+      },
+      "ByPolicy_float_": {
+        "properties": {
+          "always_cod": {
+            "type": "number"
+          },
+          "always_otp": {
+            "type": "number"
+          },
+          "always_prepaid": {
+            "type": "number"
+          },
+          "risk_threshold": {
+            "type": "number"
+          },
+          "price_rule": {
+            "type": "number"
+          },
+          "wrysk": {
+            "type": "number"
+          }
+        },
+        "type": "object",
+        "required": [
+          "always_cod",
+          "always_otp",
+          "always_prepaid",
+          "risk_threshold",
+          "price_rule",
+          "wrysk"
+        ]
+      },
+      "Comparison": {
+        "properties": {
+          "baseline": {
+            "$ref": "#/components/schemas/PolicyName"
+          },
+          "improvement_per_order": {
+            "type": "number",
+            "title": "Improvement Per Order"
+          },
+          "interval_95": {
+            "$ref": "#/components/schemas/Interval"
+          }
+        },
+        "type": "object",
+        "required": [
+          "baseline",
+          "improvement_per_order",
+          "interval_95"
+        ],
+        "title": "Comparison"
+      },
+      "Decision": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/PricedDecision"
+          },
+          {
+            "$ref": "#/components/schemas/ReviewDecision"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "kind",
+          "mapping": {
+            "priced": "#/components/schemas/PricedDecision",
+            "review": "#/components/schemas/ReviewDecision"
+          }
+        }
+      },
+      "DecisionVersions": {
+        "properties": {
+          "model": {
+            "type": "string",
+            "title": "Model",
+            "default": "outcome-models-v3"
+          },
+          "calibration": {
+            "type": "string",
+            "title": "Calibration",
+            "default": "probability-calibration-v1"
+          },
+          "economics": {
+            "type": "string",
+            "title": "Economics",
+            "default": "economics-v1"
+          },
+          "policy": {
+            "type": "string",
+            "title": "Policy",
+            "default": "economic-policy-v1"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model",
+          "calibration",
+          "economics",
+          "policy"
+        ],
+        "title": "DecisionVersions"
+      },
+      "Ending": {
+        "type": "string",
+        "enum": [
+          "FINISHED",
+          "TOOL_LIMIT",
+          "MODEL_STOPPED_EARLY",
+          "MODEL_UNAVAILABLE"
+        ],
+        "title": "Ending"
+      },
+      "ErrorMessage": {
+        "properties": {
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "detail"
+        ],
+        "title": "ErrorMessage"
+      },
+      "Evaluation": {
+        "properties": {
+          "scope": {
+            "type": "string",
+            "title": "Scope"
+          },
+          "versions": {
+            "$ref": "#/components/schemas/Versions"
+          },
+          "config_version": {
+            "type": "string",
+            "title": "Config Version"
+          },
+          "test_orders": {
+            "type": "integer",
+            "title": "Test Orders"
+          },
+          "risk_model": {
+            "$ref": "#/components/schemas/RiskModelResult"
+          },
+          "outcome_models": {
+            "properties": {
+              "cod_rto": {
+                "$ref": "#/components/schemas/OutcomeModelResult"
+              },
+              "otp_completion": {
+                "$ref": "#/components/schemas/OutcomeModelResult"
+              },
+              "otp_rto": {
+                "$ref": "#/components/schemas/OutcomeModelResult"
+              },
+              "prepaid_conversion": {
+                "$ref": "#/components/schemas/OutcomeModelResult"
+              },
+              "prepaid_failure": {
+                "$ref": "#/components/schemas/OutcomeModelResult"
+              }
+            },
+            "type": "object",
+            "required": [
+              "cod_rto",
+              "otp_completion",
+              "otp_rto",
+              "prepaid_conversion",
+              "prepaid_failure"
+            ],
+            "title": "Outcome Models"
+          },
+          "policies": {
+            "$ref": "#/components/schemas/ByPolicy_PolicyResult_"
+          },
+          "best_simple_baseline": {
+            "$ref": "#/components/schemas/PolicyName"
+          },
+          "versus_always_cod": {
+            "$ref": "#/components/schemas/Comparison"
+          },
+          "versus_best_simple": {
+            "$ref": "#/components/schemas/Comparison"
+          },
+          "with_hindsight": {
+            "$ref": "#/components/schemas/UpperBound"
+          },
+          "with_true_probabilities": {
+            "$ref": "#/components/schemas/UpperBound"
+          },
+          "sensitivity": {
+            "properties": {
+              "prepaid_discount_rate": {
+                "items": {
+                  "$ref": "#/components/schemas/Scenario"
+                },
+                "type": "array"
+              },
+              "reverse_shipping_cost": {
+                "items": {
+                  "$ref": "#/components/schemas/Scenario"
+                },
+                "type": "array"
+              },
+              "inventory_damage_rate": {
+                "items": {
+                  "$ref": "#/components/schemas/Scenario"
+                },
+                "type": "array"
+              },
+              "damaged_inventory_recovery_rate": {
+                "items": {
+                  "$ref": "#/components/schemas/Scenario"
+                },
+                "type": "array"
+              },
+              "prepaid_conversion_multiplier": {
+                "items": {
+                  "$ref": "#/components/schemas/Scenario"
+                },
+                "type": "array"
+              },
+              "otp_completion_multiplier": {
+                "items": {
+                  "$ref": "#/components/schemas/Scenario"
+                },
+                "type": "array"
+              }
+            },
+            "type": "object",
+            "required": [
+              "prepaid_discount_rate",
+              "reverse_shipping_cost",
+              "inventory_damage_rate",
+              "damaged_inventory_recovery_rate",
+              "prepaid_conversion_multiplier",
+              "otp_completion_multiplier"
+            ],
+            "title": "Sensitivity"
+          }
+        },
+        "type": "object",
+        "required": [
+          "scope",
+          "versions",
+          "config_version",
+          "test_orders",
+          "risk_model",
+          "outcome_models",
+          "policies",
+          "best_simple_baseline",
+          "versus_always_cod",
+          "versus_best_simple",
+          "with_hindsight",
+          "with_true_probabilities",
+          "sensitivity"
+        ],
+        "title": "Evaluation"
+      },
+      "Evidence": {
+        "properties": {
+          "evaluation": {
+            "$ref": "#/components/schemas/Evaluation"
+          },
+          "leakage": {
+            "$ref": "#/components/schemas/LeakageReport"
+          },
+          "rate_cases": {
+            "$ref": "#/components/schemas/RateCaseReport"
+          }
+        },
+        "type": "object",
+        "required": [
+          "evaluation",
+          "leakage",
+          "rate_cases"
+        ],
+        "title": "Evidence"
+      },
+      "Failed": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "failed",
+            "title": "Kind",
+            "default": "failed"
+          },
+          "error": {
+            "type": "string",
+            "title": "Error"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "error"
+        ],
+        "title": "Failed"
+      },
+      "Gate": {
+        "type": "string",
+        "enum": [
+          "only_allowed_columns",
+          "answers_kept_apart",
+          "splits_in_time_order",
+          "history_uses_only_the_past",
+          "shuffled_answers_teach_nothing"
+        ],
+        "title": "Gate"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Interval": {
+        "properties": {
+          "low": {
+            "type": "number",
+            "title": "Low"
+          },
+          "high": {
+            "type": "number",
+            "title": "High"
+          }
+        },
+        "type": "object",
+        "required": [
+          "low",
+          "high"
+        ],
+        "title": "Interval"
+      },
+      "JsonValue": {},
+      "LeakageReport": {
+        "properties": {
+          "versions": {
+            "$ref": "#/components/schemas/Versions"
+          },
+          "gates_passed": {
+            "items": {
+              "$ref": "#/components/schemas/Gate"
+            },
+            "type": "array",
+            "title": "Gates Passed"
+          },
+          "shuffled_auc": {
+            "type": "number",
+            "title": "Shuffled Auc"
+          }
+        },
+        "type": "object",
+        "required": [
+          "versions",
+          "gates_passed",
+          "shuffled_auc"
+        ],
+        "title": "LeakageReport"
+      },
+      "LinkCreated": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "link_created",
+            "title": "Kind",
+            "default": "link_created"
+          },
+          "link_id": {
+            "type": "string",
+            "title": "Link Id"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "amount_paise": {
+            "type": "integer",
+            "title": "Amount Paise"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "link_id",
+          "url",
+          "amount_paise"
+        ],
+        "title": "LinkCreated"
+      },
+      "LiveServices": {
+        "properties": {
+          "geocoding": {
+            "type": "boolean",
+            "title": "Geocoding"
+          },
+          "whatsapp": {
+            "type": "boolean",
+            "title": "Whatsapp"
+          },
+          "payments": {
+            "type": "boolean",
+            "title": "Payments"
+          }
+        },
+        "type": "object",
+        "required": [
+          "geocoding",
+          "whatsapp",
+          "payments"
+        ],
+        "title": "LiveServices"
+      },
+      "MerchantEconomics": {
+        "properties": {
+          "gross_margin_rate": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Gross Margin Rate"
+          },
+          "forward_shipping_cost": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Forward Shipping Cost"
+          },
+          "reverse_shipping_cost": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Reverse Shipping Cost"
+          },
+          "packaging_cost": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Packaging Cost"
+          },
+          "other_fulfillment_cost": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Other Fulfillment Cost"
+          },
+          "cod_fee_rate": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Cod Fee Rate"
+          },
+          "cod_fee_flat": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Cod Fee Flat"
+          },
+          "otp_verification_cost": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Otp Verification Cost"
+          },
+          "prepaid_fee_rate": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Prepaid Fee Rate"
+          },
+          "prepaid_fee_flat": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Prepaid Fee Flat"
+          },
+          "prepaid_discount_rate": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Prepaid Discount Rate"
+          },
+          "prepaid_refund_cost": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Prepaid Refund Cost"
+          },
+          "inventory_damage_rate": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Inventory Damage Rate"
+          },
+          "damaged_inventory_recovery_rate": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Damaged Inventory Recovery Rate"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "gross_margin_rate",
+          "forward_shipping_cost",
+          "reverse_shipping_cost",
+          "packaging_cost",
+          "other_fulfillment_cost",
+          "cod_fee_rate",
+          "cod_fee_flat",
+          "otp_verification_cost",
+          "prepaid_fee_rate",
+          "prepaid_fee_flat",
+          "prepaid_discount_rate",
+          "prepaid_refund_cost",
+          "inventory_damage_rate",
+          "damaged_inventory_recovery_rate"
+        ],
+        "title": "MerchantEconomics"
+      },
+      "NextStep": {
+        "type": "string",
+        "enum": [
+          "DISPATCH",
+          "VERIFY_OTP",
+          "REQUEST_PREPAYMENT",
+          "AWAIT_BUYER_REPLY",
+          "AWAIT_PAYMENT",
+          "REVIEW"
+        ],
+        "title": "NextStep"
+      },
+      "Offer": {
+        "properties": {
+          "discount_rate": {
+            "type": "number",
+            "title": "Discount Rate"
+          },
+          "full_price_paise": {
+            "type": "integer",
+            "title": "Full Price Paise"
+          },
+          "price_paise": {
+            "type": "integer",
+            "title": "Price Paise"
+          }
+        },
+        "type": "object",
+        "required": [
+          "discount_rate",
+          "full_price_paise",
+          "price_paise"
+        ],
+        "title": "Offer"
+      },
+      "OfferSent": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "offer_sent",
+            "title": "Kind",
+            "default": "offer_sent"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "message"
+        ],
+        "title": "OfferSent"
+      },
+      "Order": {
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Order Id"
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Category"
+          },
+          "pincode": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Pincode"
+          },
+          "order_value": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Order Value"
+          },
+          "order_hour": {
+            "type": "integer",
+            "maximum": 23.0,
+            "minimum": 0.0,
+            "title": "Order Hour"
+          },
+          "day_of_week": {
+            "type": "integer",
+            "maximum": 6.0,
+            "minimum": 0.0,
+            "title": "Day Of Week"
+          },
+          "month": {
+            "type": "integer",
+            "maximum": 12.0,
+            "minimum": 1.0,
+            "title": "Month"
+          },
+          "is_weekend": {
+            "type": "boolean",
+            "title": "Is Weekend"
+          },
+          "festival_period": {
+            "type": "boolean",
+            "title": "Festival Period"
+          },
+          "phone_verified": {
+            "type": "boolean",
+            "title": "Phone Verified"
+          },
+          "address_quality_signal": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Address Quality Signal"
+          },
+          "customer_prior_orders": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Customer Prior Orders"
+          },
+          "customer_prior_rto_rate": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Customer Prior Rto Rate"
+          },
+          "customer_prior_delivery_rate": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Customer Prior Delivery Rate"
+          },
+          "customer_prior_prepaid_attempts": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Customer Prior Prepaid Attempts"
+          },
+          "customer_prior_prepaid_success_rate": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Customer Prior Prepaid Success Rate"
+          },
+          "customer_order_value_ratio": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Customer Order Value Ratio"
+          },
+          "pincode_prior_orders": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Pincode Prior Orders"
+          },
+          "pincode_prior_rto_rate": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Pincode Prior Rto Rate"
+          }
+        },
+        "type": "object",
+        "required": [
+          "order_id",
+          "category",
+          "pincode",
+          "order_value",
+          "order_hour",
+          "day_of_week",
+          "month",
+          "is_weekend",
+          "festival_period",
+          "phone_verified",
+          "address_quality_signal",
+          "customer_prior_orders",
+          "customer_prior_rto_rate",
+          "customer_prior_delivery_rate",
+          "customer_prior_prepaid_attempts",
+          "customer_prior_prepaid_success_rate",
+          "customer_order_value_ratio",
+          "pincode_prior_orders",
+          "pincode_prior_rto_rate"
+        ],
+        "title": "Order"
+      },
+      "OrderDetail": {
+        "properties": {
+          "order": {
+            "$ref": "#/components/schemas/Order"
+          },
+          "decision": {
+            "$ref": "#/components/schemas/PricedDecision"
+          }
+        },
+        "type": "object",
+        "required": [
+          "order",
+          "decision"
+        ],
+        "title": "OrderDetail"
+      },
+      "OrderPage": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "orders": {
+            "items": {
+              "$ref": "#/components/schemas/OrderSummary"
+            },
+            "type": "array",
+            "title": "Orders"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total",
+          "orders"
+        ],
+        "title": "OrderPage"
+      },
+      "OrderSummary": {
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "title": "Order Id"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "order_value": {
+            "type": "number",
+            "title": "Order Value"
+          },
+          "cod_rto": {
+            "type": "number",
+            "title": "Cod Rto"
+          },
+          "action": {
+            "$ref": "#/components/schemas/Action"
+          },
+          "expected_contribution": {
+            "type": "number",
+            "title": "Expected Contribution"
+          }
+        },
+        "type": "object",
+        "required": [
+          "order_id",
+          "category",
+          "order_value",
+          "cod_rto",
+          "action",
+          "expected_contribution"
+        ],
+        "title": "OrderSummary"
+      },
+      "Outcome": {
+        "type": "string",
+        "enum": [
+          "cod_rto",
+          "otp_completion",
+          "otp_rto",
+          "prepaid_conversion",
+          "prepaid_failure"
+        ],
+        "title": "Outcome"
+      },
+      "OutcomeModelResult": {
+        "properties": {
+          "orders": {
+            "type": "integer",
+            "title": "Orders"
+          },
+          "prevalence": {
+            "type": "number",
+            "title": "Prevalence"
+          },
+          "scores": {
+            "$ref": "#/components/schemas/Scores"
+          }
+        },
+        "type": "object",
+        "required": [
+          "orders",
+          "prevalence",
+          "scores"
+        ],
+        "title": "OutcomeModelResult"
+      },
+      "OutcomeProbabilities_float_": {
+        "properties": {
+          "cod_rto": {
+            "type": "number",
+            "title": "Cod Rto"
+          },
+          "otp_completion": {
+            "type": "number",
+            "title": "Otp Completion"
+          },
+          "otp_rto": {
+            "type": "number",
+            "title": "Otp Rto"
+          },
+          "prepaid_conversion": {
+            "type": "number",
+            "title": "Prepaid Conversion"
+          },
+          "prepaid_failure": {
+            "type": "number",
+            "title": "Prepaid Failure"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cod_rto",
+          "otp_completion",
+          "otp_rto",
+          "prepaid_conversion",
+          "prepaid_failure"
+        ],
+        "title": "OutcomeProbabilities"
+      },
+      "OutcomeRates": {
+        "properties": {
+          "cod_rto": {
+            "type": "number",
+            "title": "Cod Rto",
+            "default": 0.242
+          },
+          "otp_completion": {
+            "type": "number",
+            "title": "Otp Completion",
+            "default": 0.93
+          },
+          "otp_rto_reduction": {
+            "type": "number",
+            "title": "Otp Rto Reduction",
+            "default": 0.35
+          },
+          "prepaid_conversion": {
+            "type": "number",
+            "title": "Prepaid Conversion",
+            "default": 0.71
+          },
+          "prepaid_failure": {
+            "type": "number",
+            "title": "Prepaid Failure",
+            "default": 0.08
+          }
+        },
+        "type": "object",
+        "required": [
+          "cod_rto",
+          "otp_completion",
+          "otp_rto_reduction",
+          "prepaid_conversion",
+          "prepaid_failure"
+        ],
+        "title": "OutcomeRates"
+      },
+      "PaymentMethod": {
+        "type": "string",
+        "enum": [
+          "COD",
+          "PREPAID"
+        ],
+        "title": "PaymentMethod"
+      },
+      "PolicyName": {
+        "type": "string",
+        "enum": [
+          "always_cod",
+          "always_otp",
+          "always_prepaid",
+          "risk_threshold",
+          "price_rule",
+          "wrysk"
+        ],
+        "title": "PolicyName"
+      },
+      "PolicyResult": {
+        "properties": {
+          "contribution_per_order": {
+            "type": "number",
+            "title": "Contribution Per Order"
+          },
+          "total_contribution": {
+            "type": "number",
+            "title": "Total Contribution"
+          },
+          "actions": {
+            "$ref": "#/components/schemas/ByAction_int_"
+          },
+          "intervention_rate": {
+            "type": "number",
+            "title": "Intervention Rate"
+          },
+          "needless_interventions": {
+            "type": "integer",
+            "title": "Needless Interventions"
+          },
+          "needless_intervention_cost": {
+            "type": "number",
+            "title": "Needless Intervention Cost"
+          }
+        },
+        "type": "object",
+        "required": [
+          "contribution_per_order",
+          "total_contribution",
+          "actions",
+          "intervention_rate",
+          "needless_interventions",
+          "needless_intervention_cost"
+        ],
+        "title": "PolicyResult"
+      },
+      "PricedDecision": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "priced",
+            "title": "Kind",
+            "default": "priced"
+          },
+          "decision_id": {
+            "type": "string",
+            "title": "Decision Id"
+          },
+          "order_id": {
+            "type": "string",
+            "title": "Order Id"
+          },
+          "action": {
+            "$ref": "#/components/schemas/Action"
+          },
+          "expected_contributions": {
+            "$ref": "#/components/schemas/ByAction_float_"
+          },
+          "probabilities": {
+            "$ref": "#/components/schemas/OutcomeProbabilities_float_"
+          },
+          "signals": {
+            "items": {
+              "$ref": "#/components/schemas/Signal"
+            },
+            "type": "array",
+            "title": "Signals"
+          },
+          "versions": {
+            "$ref": "#/components/schemas/DecisionVersions"
+          },
+          "config_version": {
+            "type": "string",
+            "title": "Config Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "decision_id",
+          "order_id",
+          "action",
+          "expected_contributions",
+          "probabilities",
+          "signals",
+          "versions",
+          "config_version"
+        ],
+        "title": "PricedDecision"
+      },
+      "RateCase": {
+        "properties": {
+          "rates": {
+            "$ref": "#/components/schemas/OutcomeRates"
+          },
+          "contribution_per_order": {
+            "$ref": "#/components/schemas/ByPolicy_float_"
+          },
+          "best_possible_per_order": {
+            "type": "number",
+            "title": "Best Possible Per Order"
+          },
+          "best_simple_baseline": {
+            "$ref": "#/components/schemas/PolicyName"
+          },
+          "improvement_per_order": {
+            "type": "number",
+            "title": "Improvement Per Order"
+          },
+          "improvement_by_seed": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Improvement By Seed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rates",
+          "contribution_per_order",
+          "best_possible_per_order",
+          "best_simple_baseline",
+          "improvement_per_order",
+          "improvement_by_seed"
+        ],
+        "title": "RateCase"
+      },
+      "RateCaseReport": {
+        "properties": {
+          "scope": {
+            "type": "string",
+            "title": "Scope"
+          },
+          "versions": {
+            "$ref": "#/components/schemas/Versions"
+          },
+          "config_version": {
+            "type": "string",
+            "title": "Config Version"
+          },
+          "cases": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/RateCase"
+            },
+            "type": "object",
+            "title": "Cases"
+          }
+        },
+        "type": "object",
+        "required": [
+          "scope",
+          "versions",
+          "config_version",
+          "cases"
+        ],
+        "title": "RateCaseReport"
+      },
+      "Recovery": {
+        "properties": {
+          "planned_action": {
+            "$ref": "#/components/schemas/Action"
+          },
+          "planned_contribution": {
+            "type": "number",
+            "title": "Planned Contribution"
+          },
+          "current_action": {
+            "$ref": "#/components/schemas/Action"
+          },
+          "current_contribution": {
+            "type": "number",
+            "title": "Current Contribution"
+          }
+        },
+        "type": "object",
+        "required": [
+          "planned_action",
+          "planned_contribution",
+          "current_action",
+          "current_contribution"
+        ],
+        "title": "Recovery"
+      },
+      "Refused": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "refused",
+            "title": "Kind",
+            "default": "refused"
+          },
+          "rule": {
+            "$ref": "#/components/schemas/Rule"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "rule"
+        ],
+        "title": "Refused"
+      },
+      "ReliabilityBin": {
+        "properties": {
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "mean_predicted": {
+            "type": "number",
+            "title": "Mean Predicted"
+          },
+          "observed_rate": {
+            "type": "number",
+            "title": "Observed Rate"
+          }
+        },
+        "type": "object",
+        "required": [
+          "count",
+          "mean_predicted",
+          "observed_rate"
+        ],
+        "title": "ReliabilityBin"
+      },
+      "ReplyRead": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "reply_read",
+            "title": "Kind",
+            "default": "reply_read"
+          },
+          "answer": {
+            "$ref": "#/components/schemas/BuyerAnswer"
+          },
+          "follow_up": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Follow Up"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "answer",
+          "follow_up"
+        ],
+        "title": "ReplyRead"
+      },
+      "ReviewDecision": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "review",
+            "title": "Kind",
+            "default": "review"
+          },
+          "decision_id": {
+            "type": "string",
+            "title": "Decision Id"
+          },
+          "order_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Order Id"
+          },
+          "invalid_fields": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Invalid Fields"
+          },
+          "versions": {
+            "$ref": "#/components/schemas/DecisionVersions"
+          },
+          "config_version": {
+            "type": "string",
+            "title": "Config Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "decision_id",
+          "order_id",
+          "invalid_fields",
+          "versions",
+          "config_version"
+        ],
+        "title": "ReviewDecision"
+      },
+      "RiskModelResult": {
+        "properties": {
+          "threshold": {
+            "type": "number",
+            "title": "Threshold"
+          },
+          "precision": {
+            "type": "number",
+            "title": "Precision"
+          },
+          "recall": {
+            "type": "number",
+            "title": "Recall"
+          },
+          "f1": {
+            "type": "number",
+            "title": "F1"
+          },
+          "false_positives": {
+            "type": "integer",
+            "title": "False Positives"
+          },
+          "reliability": {
+            "items": {
+              "$ref": "#/components/schemas/ReliabilityBin"
+            },
+            "type": "array",
+            "title": "Reliability"
+          }
+        },
+        "type": "object",
+        "required": [
+          "threshold",
+          "precision",
+          "recall",
+          "f1",
+          "false_positives",
+          "reliability"
+        ],
+        "title": "RiskModelResult"
+      },
+      "Rule": {
+        "type": "string",
+        "enum": [
+          "ALREADY_DONE",
+          "ORDER_ALREADY_PAID",
+          "RISK_TOO_LOW",
+          "NO_PROFITABLE_DISCOUNT",
+          "BUYER_HAS_NOT_AGREED",
+          "ADDRESS_NOT_VERIFIED"
+        ],
+        "title": "Rule"
+      },
+      "Scenario": {
+        "properties": {
+          "value": {
+            "type": "number",
+            "title": "Value"
+          },
+          "predicted_contribution_per_order": {
+            "type": "number",
+            "title": "Predicted Contribution Per Order"
+          },
+          "actions": {
+            "$ref": "#/components/schemas/ByAction_int_"
+          }
+        },
+        "type": "object",
+        "required": [
+          "value",
+          "predicted_contribution_per_order",
+          "actions"
+        ],
+        "title": "Scenario"
+      },
+      "Scores": {
+        "properties": {
+          "brier": {
+            "type": "number",
+            "title": "Brier"
+          },
+          "pr_auc": {
+            "type": "number",
+            "title": "Pr Auc"
+          },
+          "ece": {
+            "type": "number",
+            "title": "Ece"
+          }
+        },
+        "type": "object",
+        "required": [
+          "brier",
+          "pr_auc",
+          "ece"
+        ],
+        "title": "Scores"
+      },
+      "Signal": {
+        "type": "string",
+        "enum": [
+          "HIGH_COD_RTO_RISK",
+          "LOW_OTP_COMPLETION",
+          "LOW_PREPAID_CONVERSION"
+        ],
+        "title": "Signal"
+      },
+      "Step": {
+        "properties": {
+          "tool": {
+            "$ref": "#/components/schemas/Tool"
+          },
+          "result": {
+            "$ref": "#/components/schemas/ToolResult"
+          },
+          "reasoning": {
+            "type": "string",
+            "title": "Reasoning"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tool",
+          "result",
+          "reasoning"
+        ],
+        "title": "Step"
+      },
+      "Tool": {
+        "type": "string",
+        "enum": [
+          "check_address",
+          "negotiate_prepaid",
+          "create_payment_link"
+        ],
+        "title": "Tool"
+      },
+      "ToolResult": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/AddressChecked"
+          },
+          {
+            "$ref": "#/components/schemas/OfferSent"
+          },
+          {
+            "$ref": "#/components/schemas/ReplyRead"
+          },
+          {
+            "$ref": "#/components/schemas/LinkCreated"
+          },
+          {
+            "$ref": "#/components/schemas/Refused"
+          },
+          {
+            "$ref": "#/components/schemas/Failed"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "kind",
+          "mapping": {
+            "address_checked": "#/components/schemas/AddressChecked",
+            "failed": "#/components/schemas/Failed",
+            "link_created": "#/components/schemas/LinkCreated",
+            "offer_sent": "#/components/schemas/OfferSent",
+            "refused": "#/components/schemas/Refused",
+            "reply_read": "#/components/schemas/ReplyRead"
+          }
+        }
+      },
+      "UpperBound": {
+        "properties": {
+          "contribution_per_order": {
+            "type": "number",
+            "title": "Contribution Per Order"
+          },
+          "wrysk_contribution_per_order": {
+            "type": "number",
+            "title": "Wrysk Contribution Per Order"
+          },
+          "regret_per_order": {
+            "type": "number",
+            "title": "Regret Per Order"
+          },
+          "actions": {
+            "$ref": "#/components/schemas/ByAction_int_"
+          }
+        },
+        "type": "object",
+        "required": [
+          "contribution_per_order",
+          "wrysk_contribution_per_order",
+          "regret_per_order",
+          "actions"
+        ],
+        "title": "UpperBound"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "Versions": {
+        "properties": {
+          "model": {
+            "type": "string",
+            "title": "Model",
+            "default": "outcome-models-v3"
+          },
+          "calibration": {
+            "type": "string",
+            "title": "Calibration",
+            "default": "probability-calibration-v1"
+          },
+          "economics": {
+            "type": "string",
+            "title": "Economics",
+            "default": "economics-v1"
+          },
+          "policy": {
+            "type": "string",
+            "title": "Policy",
+            "default": "economic-policy-v1"
+          },
+          "dataset": {
+            "type": "string",
+            "title": "Dataset",
+            "default": "synthetic-orders-v3"
+          },
+          "simulator": {
+            "type": "string",
+            "title": "Simulator",
+            "default": "synthetic-dgp-v3"
+          },
+          "features": {
+            "type": "string",
+            "title": "Features",
+            "default": "runtime-features-v2"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model",
+          "calibration",
+          "economics",
+          "policy",
+          "dataset",
+          "simulator",
+          "features"
+        ],
+        "title": "Versions"
+      }
+    }
+  }
+}

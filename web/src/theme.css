@@ -1,0 +1,45 @@
+@import "tailwindcss";
+@import "@fontsource-variable/ibm-plex-sans";
+@import "@fontsource/ibm-plex-mono";
+
+@theme {
+  --color-*: initial;
+  --color-canvas: oklch(14.5% 0.002 286);
+  --color-panel: oklch(19.2% 0.013 271);
+  --color-raised: oklch(24% 0.013 269);
+  --color-line: oklch(29.7% 0.013 267);
+  --color-ink: oklch(93.7% 0.008 91);
+  --color-muted: oklch(68% 0.009 99);
+  --color-accent: oklch(73.9% 0.087 78);
+  --color-good: oklch(73.8% 0.115 152);
+  --color-bad: oklch(68% 0.12 33);
+  --color-cod: oklch(63.6% 0.168 254);
+  --color-otp: oklch(66.1% 0.177 44);
+  --color-prepaid: oklch(65.2% 0.126 173);
+
+  --font-sans: "IBM Plex Sans Variable", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    accent-color: var(--color-accent);
+  }
+
+  body {
+    @apply bg-canvas text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+
+  a,
+  button,
+  select,
+  summary,
+  input[type="range"] {
+    @apply cursor-pointer disabled:cursor-not-allowed;
+  }
+}

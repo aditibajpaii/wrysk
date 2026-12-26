@@ -1,0 +1,14 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.hypothesis/
+.import_linter_cache/
+.pytest_cache/
+.ruff_cache/
+artifacts/
+dist/
+node_modules/
+web/src/api/
