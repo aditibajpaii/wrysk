@@ -1,0 +1,456 @@
+{
+  "scope": "temporally held-out synthetic simulator",
+  "versions": {
+    "model": "outcome-models-v3",
+    "calibration": "probability-calibration-v1",
+    "economics": "economics-v1",
+    "policy": "economic-policy-v1",
+    "dataset": "synthetic-orders-v3",
+    "simulator": "synthetic-dgp-v3",
+    "features": "runtime-features-v2"
+  },
+  "config_version": "merchant-economics-v1",
+  "test_orders": 3000,
+  "risk_model": {
+    "threshold": 0.2,
+    "precision": 0.33640552995391704,
+    "recall": 0.720098643649815,
+    "f1": 0.458578720062819,
+    "false_positives": 1152,
+    "reliability": [
+      {
+        "count": 18,
+        "mean_predicted": 0.0907444814600209,
+        "observed_rate": 0.16666666666666666
+      },
+      {
+        "count": 1246,
+        "mean_predicted": 0.16249192545544722,
+        "observed_rate": 0.1797752808988764
+      },
+      {
+        "count": 1033,
+        "mean_predicted": 0.2414841723383119,
+        "observed_rate": 0.24588576960309777
+      },
+      {
+        "count": 325,
+        "mean_predicted": 0.3386816127771068,
+        "observed_rate": 0.36615384615384616
+      },
+      {
+        "count": 144,
+        "mean_predicted": 0.4473849186301351,
+        "observed_rate": 0.4583333333333333
+      },
+      {
+        "count": 102,
+        "mean_predicted": 0.5482449312980107,
+        "observed_rate": 0.6568627450980392
+      },
+      {
+        "count": 80,
+        "mean_predicted": 0.6556981723522501,
+        "observed_rate": 0.5875
+      },
+      {
+        "count": 49,
+        "mean_predicted": 0.7416236890771141,
+        "observed_rate": 0.5918367346938775
+      },
+      {
+        "count": 3,
+        "mean_predicted": 0.8023706368014931,
+        "observed_rate": 0.6666666666666666
+      }
+    ]
+  },
+  "outcome_models": {
+    "cod_rto": {
+      "orders": 3000,
+      "prevalence": 0.2703333333333333,
+      "scores": {
+        "brier": 0.1815588901937876,
+        "pr_auc": 0.44375154522488075,
+        "ece": 0.020745033742141008
+      }
+    },
+    "otp_completion": {
+      "orders": 3000,
+      "prevalence": 0.931,
+      "scores": {
+        "brier": 0.06453365196530207,
+        "pr_auc": 0.9333621341121059,
+        "ece": 0.0037956793379269782
+      }
+    },
+    "otp_rto": {
+      "orders": 2793,
+      "prevalence": 0.17508055853920515,
+      "scores": {
+        "brier": 0.13876646975020096,
+        "pr_auc": 0.28986202150772067,
+        "ece": 0.019853092907545663
+      }
+    },
+    "prepaid_conversion": {
+      "orders": 3000,
+      "prevalence": 0.7063333333333334,
+      "scores": {
+        "brier": 0.20599586754948707,
+        "pr_auc": 0.7400744455271969,
+        "ece": 0.017192061490804825
+      }
+    },
+    "prepaid_failure": {
+      "orders": 2119,
+      "prevalence": 0.09202453987730061,
+      "scores": {
+        "brier": 0.08079912482612772,
+        "pr_auc": 0.17422305796948184,
+        "ece": 0.012860800086821004
+      }
+    }
+  },
+  "policies": {
+    "always_cod": {
+      "contribution_per_order": 231.58933323600004,
+      "total_contribution": 694767.9997080001,
+      "actions": {
+        "COD": 3000,
+        "OTP": 0,
+        "PREPAID": 0
+      },
+      "intervention_rate": 0.0,
+      "needless_interventions": 0,
+      "needless_intervention_cost": 0.0
+    },
+    "always_otp": {
+      "contribution_per_order": 271.89909174200005,
+      "total_contribution": 815697.2752260002,
+      "actions": {
+        "COD": 0,
+        "OTP": 3000,
+        "PREPAID": 0
+      },
+      "intervention_rate": 1.0,
+      "needless_interventions": 2189,
+      "needless_intervention_cost": 268994.60319000005
+    },
+    "always_prepaid": {
+      "contribution_per_order": 228.02308568666675,
+      "total_contribution": 684069.2570600002,
+      "actions": {
+        "COD": 0,
+        "OTP": 0,
+        "PREPAID": 3000
+      },
+      "intervention_rate": 1.0,
+      "needless_interventions": 2189,
+      "needless_intervention_cost": 379920.5161600001
+    },
+    "risk_threshold": {
+      "contribution_per_order": 271.0808830166667,
+      "total_contribution": 813242.6490500001,
+      "actions": {
+        "COD": 120,
+        "OTP": 2880,
+        "PREPAID": 0
+      },
+      "intervention_rate": 0.96,
+      "needless_interventions": 2085,
+      "needless_intervention_cost": 257196.269394
+    },
+    "price_rule": {
+      "contribution_per_order": 272.7483077400001,
+      "total_contribution": 818244.9232200002,
+      "actions": {
+        "COD": 0,
+        "OTP": 2420,
+        "PREPAID": 580
+      },
+      "intervention_rate": 1.0,
+      "needless_interventions": 2189,
+      "needless_intervention_cost": 269782.854224
+    },
+    "wrysk": {
+      "contribution_per_order": 269.7605432960001,
+      "total_contribution": 809281.6298880002,
+      "actions": {
+        "COD": 403,
+        "OTP": 1883,
+        "PREPAID": 714
+      },
+      "intervention_rate": 0.8656666666666667,
+      "needless_interventions": 1861,
+      "needless_intervention_cost": 227778.57934400003
+    }
+  },
+  "best_simple_baseline": "price_rule",
+  "versus_always_cod": {
+    "baseline": "always_cod",
+    "improvement_per_order": 38.17121006,
+    "interval_95": {
+      "low": 21.578134825195974,
+      "high": 53.368674086436975
+    }
+  },
+  "versus_best_simple": {
+    "baseline": "price_rule",
+    "improvement_per_order": -2.987764444000004,
+    "interval_95": {
+      "low": -11.0771611587478,
+      "high": 5.082144858481161
+    }
+  },
+  "with_hindsight": {
+    "contribution_per_order": 393.27958062000016,
+    "wrysk_contribution_per_order": 269.7605432960001,
+    "regret_per_order": 123.51903732400001,
+    "actions": {
+      "COD": 2187,
+      "OTP": 554,
+      "PREPAID": 259
+    }
+  },
+  "with_true_probabilities": {
+    "contribution_per_order": 277.6469616970168,
+    "wrysk_contribution_per_order": 268.4048644512057,
+    "regret_per_order": 9.24209724581114,
+    "actions": {
+      "COD": 296,
+      "OTP": 1834,
+      "PREPAID": 870
+    }
+  },
+  "sensitivity": {
+    "prepaid_discount_rate": [
+      {
+        "value": 0.0,
+        "predicted_contribution_per_order": 297.67324805742237,
+        "actions": {
+          "COD": 359,
+          "OTP": 1672,
+          "PREPAID": 969
+        }
+      },
+      {
+        "value": 0.02,
+        "predicted_contribution_per_order": 294.6773200743702,
+        "actions": {
+          "COD": 403,
+          "OTP": 1883,
+          "PREPAID": 714
+        }
+      },
+      {
+        "value": 0.05,
+        "predicted_contribution_per_order": 291.97225158523463,
+        "actions": {
+          "COD": 445,
+          "OTP": 2079,
+          "PREPAID": 476
+        }
+      },
+      {
+        "value": 0.1,
+        "predicted_contribution_per_order": 289.72120643957845,
+        "actions": {
+          "COD": 480,
+          "OTP": 2271,
+          "PREPAID": 249
+        }
+      }
+    ],
+    "reverse_shipping_cost": [
+      {
+        "value": 40.0,
+        "predicted_contribution_per_order": 299.17646891474385,
+        "actions": {
+          "COD": 447,
+          "OTP": 1920,
+          "PREPAID": 633
+        }
+      },
+      {
+        "value": 80.0,
+        "predicted_contribution_per_order": 294.6773200743702,
+        "actions": {
+          "COD": 403,
+          "OTP": 1883,
+          "PREPAID": 714
+        }
+      },
+      {
+        "value": 120.0,
+        "predicted_contribution_per_order": 290.3321449610747,
+        "actions": {
+          "COD": 366,
+          "OTP": 1832,
+          "PREPAID": 802
+        }
+      },
+      {
+        "value": 180.0,
+        "predicted_contribution_per_order": 284.04848410134446,
+        "actions": {
+          "COD": 320,
+          "OTP": 1764,
+          "PREPAID": 916
+        }
+      }
+    ],
+    "inventory_damage_rate": [
+      {
+        "value": 0.0,
+        "predicted_contribution_per_order": 311.5638331250201,
+        "actions": {
+          "COD": 543,
+          "OTP": 1879,
+          "PREPAID": 578
+        }
+      },
+      {
+        "value": 0.1,
+        "predicted_contribution_per_order": 297.396899994801,
+        "actions": {
+          "COD": 424,
+          "OTP": 1892,
+          "PREPAID": 684
+        }
+      },
+      {
+        "value": 0.25,
+        "predicted_contribution_per_order": 277.72205558662637,
+        "actions": {
+          "COD": 294,
+          "OTP": 1822,
+          "PREPAID": 884
+        }
+      },
+      {
+        "value": 0.5,
+        "predicted_contribution_per_order": 248.064922753198,
+        "actions": {
+          "COD": 185,
+          "OTP": 1634,
+          "PREPAID": 1181
+        }
+      }
+    ],
+    "damaged_inventory_recovery_rate": [
+      {
+        "value": 0.0,
+        "predicted_contribution_per_order": 292.88187004223226,
+        "actions": {
+          "COD": 388,
+          "OTP": 1878,
+          "PREPAID": 734
+        }
+      },
+      {
+        "value": 0.25,
+        "predicted_contribution_per_order": 297.396899994801,
+        "actions": {
+          "COD": 424,
+          "OTP": 1892,
+          "PREPAID": 684
+        }
+      },
+      {
+        "value": 0.5,
+        "predicted_contribution_per_order": 302.0073634557523,
+        "actions": {
+          "COD": 461,
+          "OTP": 1896,
+          "PREPAID": 643
+        }
+      },
+      {
+        "value": 0.9,
+        "predicted_contribution_per_order": 309.618959425328,
+        "actions": {
+          "COD": 525,
+          "OTP": 1889,
+          "PREPAID": 586
+        }
+      }
+    ],
+    "prepaid_conversion_multiplier": [
+      {
+        "value": 0.6,
+        "predicted_contribution_per_order": 291.69994699314424,
+        "actions": {
+          "COD": 462,
+          "OTP": 2092,
+          "PREPAID": 446
+        }
+      },
+      {
+        "value": 0.8,
+        "predicted_contribution_per_order": 292.59040094591353,
+        "actions": {
+          "COD": 444,
+          "OTP": 2013,
+          "PREPAID": 543
+        }
+      },
+      {
+        "value": 1.0,
+        "predicted_contribution_per_order": 294.6773200743702,
+        "actions": {
+          "COD": 403,
+          "OTP": 1883,
+          "PREPAID": 714
+        }
+      },
+      {
+        "value": 1.2,
+        "predicted_contribution_per_order": 300.30079767746577,
+        "actions": {
+          "COD": 317,
+          "OTP": 1517,
+          "PREPAID": 1166
+        }
+      }
+    ],
+    "otp_completion_multiplier": [
+      {
+        "value": 0.6,
+        "predicted_contribution_per_order": 264.9900948509589,
+        "actions": {
+          "COD": 1579,
+          "OTP": 129,
+          "PREPAID": 1292
+        }
+      },
+      {
+        "value": 0.8,
+        "predicted_contribution_per_order": 268.47164783697406,
+        "actions": {
+          "COD": 1372,
+          "OTP": 564,
+          "PREPAID": 1064
+        }
+      },
+      {
+        "value": 1.0,
+        "predicted_contribution_per_order": 294.6773200743702,
+        "actions": {
+          "COD": 403,
+          "OTP": 1883,
+          "PREPAID": 714
+        }
+      },
+      {
+        "value": 1.2,
+        "predicted_contribution_per_order": 312.5189706321227,
+        "actions": {
+          "COD": 195,
+          "OTP": 2166,
+          "PREPAID": 639
+        }
+      }
+    ]
+  }
+}

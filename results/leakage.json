@@ -1,0 +1,19 @@
+{
+  "versions": {
+    "model": "outcome-models-v3",
+    "calibration": "probability-calibration-v1",
+    "economics": "economics-v1",
+    "policy": "economic-policy-v1",
+    "dataset": "synthetic-orders-v3",
+    "simulator": "synthetic-dgp-v3",
+    "features": "runtime-features-v2"
+  },
+  "gates_passed": [
+    "only_allowed_columns",
+    "answers_kept_apart",
+    "splits_in_time_order",
+    "history_uses_only_the_past",
+    "shuffled_answers_teach_nothing"
+  ],
+  "shuffled_auc": 0.4946379909462764
+}

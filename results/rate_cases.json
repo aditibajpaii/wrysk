@@ -1,0 +1,339 @@
+{
+  "scope": "synthetic simulator, test split, true probabilities",
+  "versions": {
+    "model": "outcome-models-v3",
+    "calibration": "probability-calibration-v1",
+    "economics": "economics-v1",
+    "policy": "economic-policy-v1",
+    "dataset": "synthetic-orders-v3",
+    "simulator": "synthetic-dgp-v3",
+    "features": "runtime-features-v2"
+  },
+  "config_version": "merchant-economics-v1",
+  "cases": {
+    "published": {
+      "rates": {
+        "cod_rto": 0.242,
+        "otp_completion": 0.93,
+        "otp_rto_reduction": 0.35,
+        "prepaid_conversion": 0.71,
+        "prepaid_failure": 0.08
+      },
+      "contribution_per_order": {
+        "always_cod": 230.6831722436528,
+        "always_otp": 271.2989923276425,
+        "always_prepaid": 223.2709257965454,
+        "risk_threshold": 271.1005507232581,
+        "price_rule": 273.4878549784911,
+        "wrysk": 266.6450815129701
+      },
+      "best_possible_per_order": 277.7301752755342,
+      "best_simple_baseline": "price_rule",
+      "improvement_per_order": -6.842773465520986,
+      "improvement_by_seed": {
+        "2026": -4.932137730628995,
+        "2027": -12.483679851162321,
+        "2028": -6.402036413887856,
+        "2029": -3.9164458143266074,
+        "2030": -6.4795675175991505
+      }
+    },
+    "version_2": {
+      "rates": {
+        "cod_rto": 0.343,
+        "otp_completion": 0.792,
+        "otp_rto_reduction": 0.476,
+        "prepaid_conversion": 0.717,
+        "prepaid_failure": 0.158
+      },
+      "contribution_per_order": {
+        "always_cod": 156.81294052598258,
+        "always_otp": 219.46200500483147,
+        "always_prepaid": 183.68248952099893,
+        "risk_threshold": 219.4643440502578,
+        "price_rule": 219.85787995981156,
+        "wrysk": 210.73519845705636
+      },
+      "best_possible_per_order": 222.67417376593852,
+      "best_simple_baseline": "price_rule",
+      "improvement_per_order": -9.12268150275517,
+      "improvement_by_seed": {
+        "2026": -9.012711433451784,
+        "2027": -5.168057617864889,
+        "2028": -6.1600193133613175,
+        "2029": -10.903801850235823,
+        "2030": -14.36881729886204
+      }
+    },
+    "cod_rto_22.3": {
+      "rates": {
+        "cod_rto": 0.223,
+        "otp_completion": 0.93,
+        "otp_rto_reduction": 0.35,
+        "prepaid_conversion": 0.71,
+        "prepaid_failure": 0.08
+      },
+      "contribution_per_order": {
+        "always_cod": 244.7726648315357,
+        "always_otp": 280.11781300814175,
+        "always_prepaid": 223.2709257965454,
+        "risk_threshold": 279.7447146666642,
+        "price_rule": 281.72576217567223,
+        "wrysk": 273.94985908724095
+      },
+      "best_possible_per_order": 284.94588307223694,
+      "best_simple_baseline": "price_rule",
+      "improvement_per_order": -7.775903088431255,
+      "improvement_by_seed": {
+        "2026": -7.20270524011022,
+        "2027": -5.392522781481659,
+        "2028": -11.646849348173816,
+        "2029": -4.427996034939667,
+        "2030": -10.209442037450913
+      }
+    },
+    "cod_rto_37.5": {
+      "rates": {
+        "cod_rto": 0.375,
+        "otp_completion": 0.93,
+        "otp_rto_reduction": 0.35,
+        "prepaid_conversion": 0.71,
+        "prepaid_failure": 0.08
+      },
+      "contribution_per_order": {
+        "always_cod": 133.74836793994422,
+        "always_otp": 210.42115232399186,
+        "always_prepaid": 223.2709257965454,
+        "risk_threshold": 208.17902162319098,
+        "price_rule": 227.14193217641838,
+        "wrysk": 226.29930501675784
+      },
+      "best_possible_per_order": 243.38818247517042,
+      "best_simple_baseline": "price_rule",
+      "improvement_per_order": -0.8426271596604977,
+      "improvement_by_seed": {
+        "2026": 1.9780843757139621,
+        "2027": -10.27460239275851,
+        "2028": 1.4762191272292569,
+        "2029": 2.4016696409312317,
+        "2030": 0.20549345058157087
+      }
+    },
+    "otp_completion_79": {
+      "rates": {
+        "cod_rto": 0.242,
+        "otp_completion": 0.79,
+        "otp_rto_reduction": 0.35,
+        "prepaid_conversion": 0.71,
+        "prepaid_failure": 0.08
+      },
+      "contribution_per_order": {
+        "always_cod": 230.6831722436528,
+        "always_otp": 232.5394042468493,
+        "always_prepaid": 223.2709257965454,
+        "risk_threshold": 239.33206983396508,
+        "price_rule": 242.44850857008197,
+        "wrysk": 246.017748054527
+      },
+      "best_possible_per_order": 260.55566938827434,
+      "best_simple_baseline": "price_rule",
+      "improvement_per_order": 3.5692394844450517,
+      "improvement_by_seed": {
+        "2026": 3.53922914277922,
+        "2027": 2.8433662724654027,
+        "2028": 2.8538659009732896,
+        "2029": 4.1498784538709685,
+        "2030": 4.459857652136378
+      }
+    },
+    "otp_completion_98": {
+      "rates": {
+        "cod_rto": 0.242,
+        "otp_completion": 0.98,
+        "otp_rto_reduction": 0.35,
+        "prepaid_conversion": 0.71,
+        "prepaid_failure": 0.08
+      },
+      "contribution_per_order": {
+        "always_cod": 230.6831722436528,
+        "always_otp": 285.0105117177609,
+        "always_prepaid": 223.2709257965454,
+        "risk_threshold": 284.78068436754967,
+        "price_rule": 287.19145847955787,
+        "wrysk": 282.3448335391756
+      },
+      "best_possible_per_order": 290.5209933439341,
+      "best_simple_baseline": "price_rule",
+      "improvement_per_order": -4.846624940382275,
+      "improvement_by_seed": {
+        "2026": -4.839463241022997,
+        "2027": -4.793750266734094,
+        "2028": -3.130848594220197,
+        "2029": -2.2309505388016078,
+        "2030": -9.238112061132483
+      }
+    },
+    "otp_rto_reduction_20": {
+      "rates": {
+        "cod_rto": 0.242,
+        "otp_completion": 0.93,
+        "otp_rto_reduction": 0.2,
+        "prepaid_conversion": 0.71,
+        "prepaid_failure": 0.08
+      },
+      "contribution_per_order": {
+        "always_cod": 230.6831722436528,
+        "always_otp": 245.562552834192,
+        "always_prepaid": 223.2709257965454,
+        "risk_threshold": 244.7928837628511,
+        "price_rule": 250.72395706017687,
+        "wrysk": 250.304454569171
+      },
+      "best_possible_per_order": 264.2104921626363,
+      "best_simple_baseline": "price_rule",
+      "improvement_per_order": -0.41950249100585213,
+      "improvement_by_seed": {
+        "2026": 0.5459774684504737,
+        "2027": -2.14980517097743,
+        "2028": 0.9340645412692083,
+        "2029": -0.11550376047429722,
+        "2030": -1.3122455332972152
+      }
+    },
+    "otp_rto_reduction_40": {
+      "rates": {
+        "cod_rto": 0.242,
+        "otp_completion": 0.93,
+        "otp_rto_reduction": 0.4,
+        "prepaid_conversion": 0.71,
+        "prepaid_failure": 0.08
+      },
+      "contribution_per_order": {
+        "always_cod": 230.6831722436528,
+        "always_otp": 279.93895959336515,
+        "always_prepaid": 223.2709257965454,
+        "risk_threshold": 279.93895959336515,
+        "price_rule": 281.55773324364066,
+        "wrysk": 273.3244900160122
+      },
+      "best_possible_per_order": 284.14931212286956,
+      "best_simple_baseline": "price_rule",
+      "improvement_per_order": -8.233243227628487,
+      "improvement_by_seed": {
+        "2026": -10.304349354395129,
+        "2027": -7.604626460978068,
+        "2028": -14.04638752008799,
+        "2029": -3.4584065727557913,
+        "2030": -5.752446229925454
+      }
+    },
+    "prepaid_conversion_50": {
+      "rates": {
+        "cod_rto": 0.242,
+        "otp_completion": 0.93,
+        "otp_rto_reduction": 0.35,
+        "prepaid_conversion": 0.5,
+        "prepaid_failure": 0.08
+      },
+      "contribution_per_order": {
+        "always_cod": 230.6831722436528,
+        "always_otp": 271.2989923276425,
+        "always_prepaid": 157.525066833248,
+        "risk_threshold": 271.16891720157525,
+        "price_rule": 273.2050106167787,
+        "wrysk": 268.6367908103699
+      },
+      "best_possible_per_order": 276.1324869090786,
+      "best_simple_baseline": "price_rule",
+      "improvement_per_order": -4.5682198064086945,
+      "improvement_by_seed": {
+        "2026": -8.136390889766744,
+        "2027": -2.9176191104858162,
+        "2028": -5.449413763084976,
+        "2029": -2.4325673885499555,
+        "2030": -3.905107880155981
+      }
+    },
+    "prepaid_conversion_80": {
+      "rates": {
+        "cod_rto": 0.242,
+        "otp_completion": 0.93,
+        "otp_rto_reduction": 0.35,
+        "prepaid_conversion": 0.8,
+        "prepaid_failure": 0.08
+      },
+      "contribution_per_order": {
+        "always_cod": 230.6831722436528,
+        "always_otp": 271.2989923276425,
+        "always_prepaid": 251.45262186346145,
+        "risk_threshold": 269.6405841558525,
+        "price_rule": 274.2330653315624,
+        "wrysk": 268.39901315537463
+      },
+      "best_possible_per_order": 281.03100917034885,
+      "best_simple_baseline": "price_rule",
+      "improvement_per_order": -5.834052176187754,
+      "improvement_by_seed": {
+        "2026": -7.6910382754494435,
+        "2027": -8.36171006183946,
+        "2028": -5.718564495662065,
+        "2029": -3.1209759492693365,
+        "2030": -4.277972098718465
+      }
+    },
+    "prepaid_failure_3.6": {
+      "rates": {
+        "cod_rto": 0.242,
+        "otp_completion": 0.93,
+        "otp_rto_reduction": 0.35,
+        "prepaid_conversion": 0.71,
+        "prepaid_failure": 0.036
+      },
+      "contribution_per_order": {
+        "always_cod": 230.6831722436528,
+        "always_otp": 271.2989923276425,
+        "always_prepaid": 247.09182812521482,
+        "risk_threshold": 270.18681907939254,
+        "price_rule": 276.3306272169526,
+        "wrysk": 274.83214562414497
+      },
+      "best_possible_per_order": 288.9305811484392,
+      "best_simple_baseline": "price_rule",
+      "improvement_per_order": -1.4984815928077295,
+      "improvement_by_seed": {
+        "2026": -3.5025087938795423,
+        "2027": -2.733671162017629,
+        "2028": -0.8704802408933006,
+        "2029": -0.6712548122652606,
+        "2030": 0.28550704501708424
+      }
+    },
+    "prepaid_failure_9": {
+      "rates": {
+        "cod_rto": 0.242,
+        "otp_completion": 0.93,
+        "otp_rto_reduction": 0.35,
+        "prepaid_conversion": 0.71,
+        "prepaid_failure": 0.09
+      },
+      "contribution_per_order": {
+        "always_cod": 230.6831722436528,
+        "always_otp": 271.2989923276425,
+        "always_prepaid": 217.91962581004063,
+        "risk_threshold": 271.29436341520085,
+        "price_rule": 273.1181867507886,
+        "wrysk": 268.16907816413294
+      },
+      "best_possible_per_order": 276.2002317564705,
+      "best_simple_baseline": "price_rule",
+      "improvement_per_order": -4.949108586655666,
+      "improvement_by_seed": {
+        "2026": -5.510603258945764,
+        "2027": -2.540931655478346,
+        "2028": -8.229919339029834,
+        "2029": -2.0421467451257627,
+        "2030": -6.421941934698623
+      }
+    }
+  }
+}

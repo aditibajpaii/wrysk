@@ -1,0 +1,379 @@
+{
+  "versions": {
+    "model": "outcome-models-v3",
+    "calibration": "probability-calibration-v1",
+    "economics": "economics-v1",
+    "policy": "economic-policy-v1",
+    "dataset": "synthetic-orders-v3",
+    "simulator": "synthetic-dgp-v3",
+    "features": "runtime-features-v2"
+  },
+  "random_seed": 2026,
+  "splits_used": [
+    "train",
+    "calibration",
+    "validation"
+  ],
+  "features": [
+    "category",
+    "pincode",
+    "order_value",
+    "order_hour",
+    "day_of_week",
+    "month",
+    "is_weekend",
+    "festival_period",
+    "phone_verified",
+    "address_quality_signal",
+    "customer_prior_orders",
+    "customer_prior_rto_rate",
+    "customer_prior_delivery_rate",
+    "customer_prior_prepaid_attempts",
+    "customer_prior_prepaid_success_rate",
+    "customer_order_value_ratio",
+    "pincode_prior_orders",
+    "pincode_prior_rto_rate"
+  ],
+  "models": {
+    "cod_rto": {
+      "trained_only_when": null,
+      "selected": {
+        "estimator": "hist_gradient_boosting",
+        "calibration": "identity",
+        "validation": {
+          "brier": 0.16806339121728733,
+          "pr_auc": 0.3797764884006105,
+          "ece": 0.017644443061295104
+        }
+      },
+      "candidates": [
+        {
+          "estimator": "hist_gradient_boosting",
+          "calibration": "identity",
+          "validation": {
+            "brier": 0.16806339121728733,
+            "pr_auc": 0.3797764884006105,
+            "ece": 0.017644443061295104
+          }
+        },
+        {
+          "estimator": "hist_gradient_boosting",
+          "calibration": "isotonic",
+          "validation": {
+            "brier": 0.16808270800709255,
+            "pr_auc": 0.35238107436039134,
+            "ece": 0.0158854066918819
+          }
+        },
+        {
+          "estimator": "hist_gradient_boosting",
+          "calibration": "sigmoid",
+          "validation": {
+            "brier": 0.16809888452433375,
+            "pr_auc": 0.3797764884006105,
+            "ece": 0.01774723201881186
+          }
+        },
+        {
+          "estimator": "logistic_regression",
+          "calibration": "identity",
+          "validation": {
+            "brier": 0.17021292145678993,
+            "pr_auc": 0.35165697763294046,
+            "ece": 0.012984505444614339
+          }
+        },
+        {
+          "estimator": "logistic_regression",
+          "calibration": "isotonic",
+          "validation": {
+            "brier": 0.17043795515494636,
+            "pr_auc": 0.3408039491235927,
+            "ece": 0.014436385135810562
+          }
+        },
+        {
+          "estimator": "logistic_regression",
+          "calibration": "sigmoid",
+          "validation": {
+            "brier": 0.17085744388349539,
+            "pr_auc": 0.35165697763294046,
+            "ece": 0.02324887887386412
+          }
+        }
+      ]
+    },
+    "otp_completion": {
+      "trained_only_when": null,
+      "selected": {
+        "estimator": "hist_gradient_boosting",
+        "calibration": "isotonic",
+        "validation": {
+          "brier": 0.06637719928098292,
+          "pr_auc": 0.943393597244086,
+          "ece": 0.002829138680058417
+        }
+      },
+      "candidates": [
+        {
+          "estimator": "hist_gradient_boosting",
+          "calibration": "identity",
+          "validation": {
+            "brier": 0.06687286152741752,
+            "pr_auc": 0.94718627933384,
+            "ece": 0.009742925643338628
+          }
+        },
+        {
+          "estimator": "hist_gradient_boosting",
+          "calibration": "isotonic",
+          "validation": {
+            "brier": 0.06637719928098292,
+            "pr_auc": 0.943393597244086,
+            "ece": 0.002829138680058417
+          }
+        },
+        {
+          "estimator": "hist_gradient_boosting",
+          "calibration": "sigmoid",
+          "validation": {
+            "brier": 0.06677542608563103,
+            "pr_auc": 0.94718627933384,
+            "ece": 0.003395482562328467
+          }
+        },
+        {
+          "estimator": "logistic_regression",
+          "calibration": "identity",
+          "validation": {
+            "brier": 0.06713417126746285,
+            "pr_auc": 0.9445109203042512,
+            "ece": 0.007603121666589598
+          }
+        },
+        {
+          "estimator": "logistic_regression",
+          "calibration": "isotonic",
+          "validation": {
+            "brier": 0.06674946113077834,
+            "pr_auc": 0.9416317594895287,
+            "ece": 0.004143520038424824
+          }
+        },
+        {
+          "estimator": "logistic_regression",
+          "calibration": "sigmoid",
+          "validation": {
+            "brier": 0.06676856799526612,
+            "pr_auc": 0.9445109203042512,
+            "ece": 0.00361446746366334
+          }
+        }
+      ]
+    },
+    "otp_rto": {
+      "trained_only_when": "otp_completion",
+      "selected": {
+        "estimator": "hist_gradient_boosting",
+        "calibration": "identity",
+        "validation": {
+          "brier": 0.11724592991443922,
+          "pr_auc": 0.26784533630513435,
+          "ece": 0.014115638036198964
+        }
+      },
+      "candidates": [
+        {
+          "estimator": "hist_gradient_boosting",
+          "calibration": "identity",
+          "validation": {
+            "brier": 0.11724592991443922,
+            "pr_auc": 0.26784533630513435,
+            "ece": 0.014115638036198964
+          }
+        },
+        {
+          "estimator": "hist_gradient_boosting",
+          "calibration": "isotonic",
+          "validation": {
+            "brier": 0.11767678509191118,
+            "pr_auc": 0.2455291047848747,
+            "ece": 0.0155563640628738
+          }
+        },
+        {
+          "estimator": "hist_gradient_boosting",
+          "calibration": "sigmoid",
+          "validation": {
+            "brier": 0.11762666481479822,
+            "pr_auc": 0.26784533630513435,
+            "ece": 0.023145259822353804
+          }
+        },
+        {
+          "estimator": "logistic_regression",
+          "calibration": "identity",
+          "validation": {
+            "brier": 0.11773742804205226,
+            "pr_auc": 0.2663269610988742,
+            "ece": 0.015588258549506736
+          }
+        },
+        {
+          "estimator": "logistic_regression",
+          "calibration": "isotonic",
+          "validation": {
+            "brier": 0.11780586793185835,
+            "pr_auc": 0.2371860474862689,
+            "ece": 0.013052801251449093
+          }
+        },
+        {
+          "estimator": "logistic_regression",
+          "calibration": "sigmoid",
+          "validation": {
+            "brier": 0.1186009856741219,
+            "pr_auc": 0.2663269610988742,
+            "ece": 0.030296902494541443
+          }
+        }
+      ]
+    },
+    "prepaid_conversion": {
+      "trained_only_when": null,
+      "selected": {
+        "estimator": "logistic_regression",
+        "calibration": "isotonic",
+        "validation": {
+          "brier": 0.20122951862301963,
+          "pr_auc": 0.7565089154989844,
+          "ece": 0.01057142953281105
+        }
+      },
+      "candidates": [
+        {
+          "estimator": "hist_gradient_boosting",
+          "calibration": "identity",
+          "validation": {
+            "brier": 0.20294937217901066,
+            "pr_auc": 0.7519217953197721,
+            "ece": 0.022602721299102672
+          }
+        },
+        {
+          "estimator": "hist_gradient_boosting",
+          "calibration": "isotonic",
+          "validation": {
+            "brier": 0.2045082443540038,
+            "pr_auc": 0.7459187208516677,
+            "ece": 0.02584117336590736
+          }
+        },
+        {
+          "estimator": "hist_gradient_boosting",
+          "calibration": "sigmoid",
+          "validation": {
+            "brier": 0.20204516295124217,
+            "pr_auc": 0.7519217953197721,
+            "ece": 0.003749689458023165
+          }
+        },
+        {
+          "estimator": "logistic_regression",
+          "calibration": "identity",
+          "validation": {
+            "brier": 0.2038199849326561,
+            "pr_auc": 0.7617620080917071,
+            "ece": 0.03889561995372946
+          }
+        },
+        {
+          "estimator": "logistic_regression",
+          "calibration": "isotonic",
+          "validation": {
+            "brier": 0.20122951862301963,
+            "pr_auc": 0.7565089154989844,
+            "ece": 0.01057142953281105
+          }
+        },
+        {
+          "estimator": "logistic_regression",
+          "calibration": "sigmoid",
+          "validation": {
+            "brier": 0.20183299396210705,
+            "pr_auc": 0.7617620080917071,
+            "ece": 0.0028324753879836123
+          }
+        }
+      ]
+    },
+    "prepaid_failure": {
+      "trained_only_when": "prepaid_conversion",
+      "selected": {
+        "estimator": "hist_gradient_boosting",
+        "calibration": "isotonic",
+        "validation": {
+          "brier": 0.06990291206675976,
+          "pr_auc": 0.1398944721310486,
+          "ece": 0.008706862936442907
+        }
+      },
+      "candidates": [
+        {
+          "estimator": "hist_gradient_boosting",
+          "calibration": "identity",
+          "validation": {
+            "brier": 0.07068684251808705,
+            "pr_auc": 0.14950241170914003,
+            "ece": 0.02213776881172884
+          }
+        },
+        {
+          "estimator": "hist_gradient_boosting",
+          "calibration": "isotonic",
+          "validation": {
+            "brier": 0.06990291206675976,
+            "pr_auc": 0.1398944721310486,
+            "ece": 0.008706862936442907
+          }
+        },
+        {
+          "estimator": "hist_gradient_boosting",
+          "calibration": "sigmoid",
+          "validation": {
+            "brier": 0.07057744883919659,
+            "pr_auc": 0.14950241170914003,
+            "ece": 0.010365981464804953
+          }
+        },
+        {
+          "estimator": "logistic_regression",
+          "calibration": "identity",
+          "validation": {
+            "brier": 0.0711992791070826,
+            "pr_auc": 0.12338933454852133,
+            "ece": 0.015298519068856643
+          }
+        },
+        {
+          "estimator": "logistic_regression",
+          "calibration": "isotonic",
+          "validation": {
+            "brier": 0.07132423872343831,
+            "pr_auc": 0.10705273894507294,
+            "ece": 0.021307233607296455
+          }
+        },
+        {
+          "estimator": "logistic_regression",
+          "calibration": "sigmoid",
+          "validation": {
+            "brier": 0.07100671268726871,
+            "pr_auc": 0.12338933454852133,
+            "ece": 0.0032812781841143846
+          }
+        }
+      ]
+    }
+  }
+}
